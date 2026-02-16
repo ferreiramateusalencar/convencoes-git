@@ -1,0 +1,16 @@
+# TypeScript.gitignore (baseado em Node + artefatos TS)
+
+# Node
+node_modules/
+
+# Build outputs
+dist/
+build/
+lib/
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE/editor
+.vscode/
+.idea/

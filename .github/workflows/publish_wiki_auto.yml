@@ -1,0 +1,46 @@
+name: Publish Wiki (auto)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'wiki/**'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Clone wiki repo
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_PUBLISH_TOKEN }}
+        run: |
+          if [ -z "$WIKI_TOKEN" ]; then echo "WIKI_PUBLISH_TOKEN is not set"; exit 1; fi
+          git clone https://x-access-token:${WIKI_TOKEN}@github.com/${{ github.repository }}.wiki.git wiki_repo
+
+      - name: Sync wiki files
+        run: |
+          # Sincroniza conteúdo da pasta wiki/ para o repositório da Wiki
+          rsync -av --delete --exclude='.git' wiki/ wiki_repo/
+
+      - name: Commit & push
+        working-directory: wiki_repo
+        run: |
+          # Se houver mudanças, commita e publica
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "docs(wiki): atualização automática via workflow"
+            git push origin HEAD
+          else
+            echo "No changes to publish"
+          fi

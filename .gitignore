@@ -1,0 +1,33 @@
+# .gitignore
+# Este arquivo informa ao Git quais arquivos/pastas devem ser ignorados
+# por controle de versão. Comentários estão repetidos para facilitar
+# leitura caso o usuário abra apenas uma seção.
+
+# Node: dependências e logs
+# - `node_modules/` contém pacotes instalados localmente e não deve ser versionado.
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Variáveis de ambiente: não versionar segredos
+# - Arquivos `.env` frequentemente contém chaves/segredos.
+.env
+.env.local
+
+# Sistema/IDE: arquivos específicos da máquina ou IDE
+# - `.DS_Store` (macOS), `Thumbs.db` (Windows)
+.DS_Store
+Thumbs.db
+
+# Logs e diretórios temporários
+# - Pastas de logs e arquivos com extensão `.log`
+logs/
+*.log
+
+# Configurações de editor (opcional)
+# - Remova se desejar versionar configurações de IDE compartilhadas
+.idea/
+.vscode/
+
+# Dica: adapte este arquivo ao seu projeto (ex.: Python, Java, .NET)
+# Consulte https://github.com/github/gitignore para modelos prontos.

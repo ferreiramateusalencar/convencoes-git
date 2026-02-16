@@ -1,0 +1,26 @@
+name: Lint Commit Messages
+
+on:
+  pull_request:
+    paths: '**'
+
+jobs:
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dev deps
+        run: npm ci
+      - name: Run commitlint on PR commits
+        run: |
+          # Instala temporariamente as ferramentas necessárias
+          npm install --no-save @commitlint/cli @commitlint/config-conventional
+          # Busca refs do origin para garantir histórico disponível
+          git fetch --no-tags --prune --depth=1 origin +refs/heads/*:refs/remotes/origin/*
+          # Coleta mensagens dos commits do PR para validação
+          PR_COMMITS=$(git log --pretty=%B origin/${{ github.event.pull_request.head.ref }}..origin/${{ github.event.pull_request.base.ref }})
+          echo "$PR_COMMITS" | npx commitlint --verbose || true

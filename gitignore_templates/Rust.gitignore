@@ -1,0 +1,8 @@
+# Rust.gitignore (exemplo oficial)
+
+target/
+**/*.rs.bk
+
+# IDE
+.idea/
+.vscode/

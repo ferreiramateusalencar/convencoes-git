@@ -1,0 +1,14 @@
+# Go.gitignore (exemplo oficial)
+
+# Binaries for programs and plugins
+bin/
+
+# Test binary, build output
+*.test
+
+# Vendor directory
+vendor/
+
+# IDEs
+.idea/
+.vscode/

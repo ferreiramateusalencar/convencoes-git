@@ -1,0 +1,35 @@
+#!/bin/sh
+# Simple commit-msg hook validating conventional commit format
+MSG_FILE="$1"
+MSG=`cat $MSG_FILE`
+
+regex='^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([a-zA-Z0-9_\-]+\))?:\s.+$'
+
+
+# hooks/commit-msg
+# Hook simples para ser colocado em .git/hooks/commit-msg
+# Objetivo: validar localmente se a mensagem segue Conventional Commits
+
+# $1 é o arquivo temporário que contém a mensagem do commit
+MSG_FILE="$1"
+
+# Lê o conteúdo da mensagem
+MSG=`cat "$MSG_FILE"`
+
+# Regex que valida tipos suportados e escopo opcional.
+# Explicação da regex:
+# ^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert) -> tipo obrigatório
+# (\([a-zA-Z0-9_\-]+\))? -> escopo opcional dentro de parênteses (letras, números, _ ou -)
+# :\s.+$ -> dois pontos, espaço e ao menos um caractere na descrição
+regex='^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([a-zA-Z0-9_\-]+\))?:\s.+$'
+
+# Se a mensagem não bater com o padrão, falha o commit
+if ! echo "$MSG" | grep -qE "$regex"; then
+  # Mensagem de erro amigável para o desenvolvedor
+  echo "\nERRO: Mensagem de commit inválida. Use: tipo(escopo): descrição" >&2
+  echo "Exemplo: feat(auth): adicionar suporte a OAuth2" >&2
+  exit 1
+fi
+
+# Se tudo OK, retorna 0 permitindo o commit
+exit 0

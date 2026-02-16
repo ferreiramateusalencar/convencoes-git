@@ -1,0 +1,14 @@
+# CSharp / VisualStudio.gitignore (exemplo simplificado)
+
+# Build artifacts
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# NuGet
+*.nupkg
+packages/

@@ -1,0 +1,19 @@
+# Ruby.gitignore (exemplo oficial)
+
+# Logs
+log/
+*.log
+
+# Temporary files
+tmp/
+
+# Bundler
+vendor/bundle
+.bundle
+
+# Gems
+*.gem
+
+# Editor
+.idea/
+.vscode/

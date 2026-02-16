@@ -1,0 +1,14 @@
+# .gitattributes
+# Este arquivo configura atributos por tipo de arquivo para o Git.
+# Comentários repetidos para facilitar leitura independente da seção.
+
+# Normaliza o tratamento de arquivos de texto (detecção automática)
+* text=auto
+
+# Força finais de linha LF em arquivos Markdown e scripts shell
+# - Útil para evitar diferenças de CRLF/LF entre Windows e Unix
+*.md text eol=lf
+*.sh text eol=lf
+
+# Você pode adicionar regras por linguagem: por exemplo, *.ps1 eol=crlf
+# Consulte `git help attributes` para mais opções.
